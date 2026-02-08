@@ -1,65 +1,27 @@
 import Image from "next/image";
+import Section from "./components/Section";
+import GithubRelease from "./components/GithubRelease";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col gap-y-20">
+      <Section title="About Crateplug" color_id={1} id="about">
+        <div className="w-full h-full flex flex-col justify-center items-center gap-y-4">
+          <p className="w-full text-xl">→ Welcome to Crateplug, the easiest, simplest way to generate and download mp3 files from Youtube videos and playlists. Built for producers who'd rather be making music than fighting with YouTube converters. Grab a single track or an entire playlist, and Crateplug handles the rest — fast downloads, smart resume, and zero ads getting in your way.</p>
+          <Image src="/images/crateplug.png" alt="Crateplug Logo" width={600} height={40} className="my-8" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </Section>
+      <Section title="Releases" color_id={2} id="releases">
+        <GithubRelease />
+      </Section>
+      <Section title="Contact us" color_id={3} id="contact">
+        <div className="w-full h-full flex flex-col justify-start items-start gap-y-4">
+          <p className="text-xl">Have questions or feedback? Join our <a href="https://discord.gg/xFTNW4gW" className="text-blue-line hover:text-orange-line">Discord!</a></p>
         </div>
-      </main>
+      </Section>
+      <div className="w-full h-102 relative overflow-hidden">
+        <Image src="/images/record_v3.png" className="animate-spin absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[180px]" alt="Crateplug Logo" width={800} height={40} />
+      </div>
     </div>
   );
 }
